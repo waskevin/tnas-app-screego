@@ -1,6 +1,6 @@
 services:
   screego:
-    image: l11r/screego:unstable
+    image: screego/server:1
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
