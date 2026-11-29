@@ -1,6 +1,17 @@
 services:
   screego:
-    image: l11r/screego:unstable
+    image: screego/server:1.12.6
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      SCREEGO_SERVER_ADDRESS: 0.0.0.0:5050
+      SCREEGO_TURN_ADDRESS: 0.0.0.0:3478
+      SCREEGO_EXTERNAL_IP: ${SCREEGO_EXTERNAL_IP:-10.18.8.154}
+      SCREEGO_SECRET: ${SCREEGO_SECRET:-change-this-secret-before-production}
+      SCREEGO_AUTH_MODE: none
+    ports:
+      - "10025:5050"
+      - "3478:3478/tcp"
+      - "3478:3478/udp"
+    volumes:
+      - ./config:/etc/screego
