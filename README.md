@@ -4,10 +4,10 @@ TOS 应用仓库说明：Screego 的容器化部署与应用中心打包准备�
 
 ## 应用简介
 
-Screego 是一个可在自有 NAS 上运行的容器应用。
+Screego 是面向开发者的低延迟 WebRTC 屏幕共享服务，支持多用户房间和内置 TURN。
 
 - 上游项目：https://screego.net
-- Docker 镜像：l11r/screego:unstable
+- Docker 镜像：screego/server:1.12.6
 - 项目仓库：https://github.com/waskevin/tnas-app-screego
 
 ## 双架构支持
@@ -17,15 +17,15 @@ Screego 是一个可在自有 NAS 上运行的容器应用。
 - linux/amd64（x86_64）
 - linux/arm64（aarch64）
 
-镜像版本固定为 unstable，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
+镜像版本固定为 1.12.6，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
 
 ## Docker 运行示例
 
 ```bash
-docker run -d --name screego --restart unless-stopped -e TZ=Asia/Shanghai l11r/screego:unstable
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+官方配置示例将 HTTP/WebSocket 监听在容器 `0.0.0.0:5050`、TURN 在 `3478`；本 TOS 包映射 Web 端口 10025，并持久化 `/etc/screego` 下的用户文件和配置。首次使用前应在 NAS 上设置随机 `SCREEGO_SECRET` 并生成 users 文件。
 
 ## 配置与数据
 
@@ -52,3 +52,4 @@ docker run -d --name screego --restart unless-stopped -e TZ=Asia/Shanghai l11r/s
 - README.md：项目说明与双架构部署说明。
 - pp-metadata.json：镜像、版本和架构元数据。
 - docker-compose.yml：基础容器启动示例。
+
