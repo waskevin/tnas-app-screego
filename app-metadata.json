@@ -1,8 +1,8 @@
 {
   "name": "Screego",
   "source": "https://screego.net",
-  "docker_image": "l11r/screego:unstable",
-  "version": "unstable",
+  "docker_image": "screego/server:1.12.6",
+  "version": "1.12.6",
   "repository": "https://github.com/waskevin/tnas-app-screego",
   "architectures": [
     "linux/amd64",
@@ -11,3 +11,4 @@
   "description": "Screego container application prepared for TerraMaster TOS",
   "submission_status": "not_submitted"
 }
+
